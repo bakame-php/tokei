@@ -70,6 +70,7 @@ final readonly class Localize
         DateTimeZone|DateTimeInterface|string $timezone = 'UTC',
         TimeVerbosity $verbosity = TimeVerbosity::Medium,
     ): string {
+        /** @var bool|null $isSupported */
         static $isSupported = null;
 
         $isSupported ??= class_exists(IntlDateFormatter::class);
@@ -102,6 +103,7 @@ final readonly class Localize
         UnitWidth $unitWidth = UnitWidth::Wide,
         ListWidth $listWidth = ListWidth::Wide,
     ): string {
+        /** @var bool|null $isSupported */
         static $isSupported = null;
 
         $isSupported ??= class_exists(IntlListFormatter::class);
